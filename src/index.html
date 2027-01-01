@@ -1,0 +1,26 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>PinNote</title>
+<style>
+  html, body { height: 100%; margin: 0; }
+  body { display: flex; flex-direction: column; background: #1e1f24; color: #eee; font: 14px "Segoe UI", sans-serif; }
+  header { display: flex; gap: 8px; align-items: center; padding: 6px 10px; -webkit-app-region: drag; }
+  header b { flex: 1; }
+  input, button { -webkit-app-region: no-drag; }
+  button { background: none; border: 0; color: inherit; cursor: pointer; }
+  textarea { flex: 1; resize: none; border: 0; outline: 0; padding: 10px; background: #26272e; color: inherit; font: inherit; }
+  footer { padding: 4px 10px; font-size: 11px; color: #9a9ca5; }
+</style>
+<header><b>PinNote</b><input id="opacity" type="range" min="0.3" max="1" step="0.05" aria-label="Opacity"><button id="quit" aria-label="Quit">✕</button></header>
+<textarea id="text" placeholder="Notes to keep on top..."></textarea>
+<footer id="hint">Ctrl+Shift+Space: hide/show · Ctrl+Shift+X: click-through</footer>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const help = $('hint').textContent;
+  window.pinnote.load().then((s) => { $('text').value = s.text; $('opacity').value = s.opacity; });
+  $('text').oninput = (e) => window.pinnote.saveText(e.target.value);
+  $('opacity').oninput = (e) => window.pinnote.setOpacity(Number(e.target.value));
+  $('quit').onclick = () => window.pinnote.quit();
+  window.pinnote.onClickThrough((on) => { $('hint').textContent = on ? 'Click-through on · Ctrl+Shift+X to turn off' : help; });
+</script>
